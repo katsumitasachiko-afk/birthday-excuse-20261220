@@ -107,8 +107,8 @@ Drafted lines (all on-subject, one sentence each). Scoring per judge criteria 1�
 
 - 3-word angle: **hijacked alarms, knife video**
 - Saturated cluster avoided: isekai (rival's title token — reincarnation/other-world trope) and the obvious forgetting tropes (dead relatives, dead phone, work emergency, calendar snooze).
-- Criterion 1: The entry is a funny one-line excuse for forgetting a birthday, and anything off that subject loses to any on-subject excuse. -> "I knew about your birthday for 3 weeks"
-- Criterion 2: How funny the excuse is, with the strongest laugh winning. -> "which now looks great and you still got nothing"
+- Criterion 1: The entry is a funny one-line excuse for forgetting a birthday, and anything off that subject loses to any on-subject excuse. -> "I set 14 alarms across 3 weeks for your birthday card"
+- Criterion 2: How funny the excuse is, with the strongest laugh winning. -> "You got nothing. The knife looks incredible, honestly."
 - Saturation check (3-word angle vs brief clusters): "hijacked", "alarms", "knife" appear in **no** brief cluster (clusters: funniest, line, excuse, forgetting, birthday, isekai — all count 1). The angle is distinct from the rival's isekai cluster and from the familiar-trope family, protecting criterion 4 (originality).
 
 ### Checklist for chosen (C1), final-form verification pending build

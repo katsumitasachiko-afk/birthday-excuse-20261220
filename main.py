@@ -1,39 +1,64 @@
 #!/usr/bin/env python3
-"""Entry for make.fun competition u-quiet-lynx-81-4630-the-funniest-one-line-excuse-for-826b578b.
+"""Build the contest entry: one funny excuse line, written to entry.txt.
 
-Writes exactly one line of text (the excuse) plus one trailing LF to
-$MAKEFUN_OUTPUT_DIR/entry.txt (default /output). Stdlib only, deterministic,
-ASCII output, no network access.
+Output location comes from MAKEFUN_OUTPUT_DIR (default /output); the
+directory is created if missing and the file gets world-readable perms.
 """
 
 import os
+import sys
 
-OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+OUTPUT_ENV = "MAKEFUN_OUTPUT_DIR"
+DEFAULT_DIR = "/output"
 FILE_NAME = "entry.txt"
 
-ENTRY_LINE = (
-    "I knew about your birthday for 3 weeks, set 2 alarms to buy the card, "
-    "and used both to watch a man restore a rusty knife, which now looks "
-    "great and you still got nothing."
+# Gate: UTF-8, 1-200 chars including the trailing LF, one physical line,
+# not only white space. We aim tighter: 151-199.
+MIN_CHARS_WITH_LF = 151
+MAX_CHARS_WITH_LF = 199
+
+# The entry itself. One physical line, ASCII, and it must land in the
+# 151-199 window once the trailing LF is counted.
+ENTRY_TEXT = (
+    "I set 14 alarms across 3 weeks for your birthday card, "
+    "then silenced each one to finish an 11-part knife-restoration "
+    "video. You got nothing. The knife looks incredible, honestly."
 )
 
 
-def build_output_dir(path: str) -> str:
-    os.makedirs(path, exist_ok=True)
-    return path
+def output_path() -> str:
+    """Resolve the entry path from the environment, not the cwd."""
+    root = os.environ.get(OUTPUT_ENV, DEFAULT_DIR)
+    return os.path.join(root, FILE_NAME)
 
 
-def write_entry(path: str, line: str) -> str:
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(line + "\n")
-    return path
+def validate(text: str) -> int:
+    """Gate the entry before anything touches disk. Returns its size
+    with the trailing LF included; exits nonzero on any violation."""
+    if "\n" in text or "\r" in text:
+        sys.exit("entry must be one physical line")
+    if not text.isascii():
+        sys.exit("entry must be ASCII")
+    if not text.strip():
+        sys.exit("entry must not be blank")
+    size = len(text.encode("utf-8")) + 1  # + the one trailing LF
+    if not MIN_CHARS_WITH_LF <= size <= MAX_CHARS_WITH_LF:
+        sys.exit(
+            "entry is %d chars incl LF; must be %d-%d"
+            % (size, MIN_CHARS_WITH_LF, MAX_CHARS_WITH_LF)
+        )
+    return size
 
 
 def main() -> None:
-    directory = build_output_dir(OUTPUT_DIR)
-    target = os.path.join(directory, FILE_NAME)
-    write_entry(target, ENTRY_LINE)
-    print(target)
+    size = validate(ENTRY_TEXT)
+    path = output_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    payload = ENTRY_TEXT + "\n"
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(payload)
+    os.chmod(path, 0o644)
+    print("wrote %s (%d bytes including the trailing LF)" % (path, size))
 
 
 if __name__ == "__main__":
